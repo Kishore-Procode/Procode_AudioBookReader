@@ -1,0 +1,33 @@
+```dart
+// lib/features/library/presentation/providers/library_provider.dart
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:procode_audiobooks/database/models/audiobook.dart';
+import 'package:procode_audiobooks/database/hive_service.dart';
+
+part 'library_provider.g.dart';
+
+@riverpod
+class LibraryNotifier extends _$LibraryNotifier {
+  @override
+  Future<List<Audiobook>> build() async {
+    final hive = ref.watch(hiveServiceProvider);
+    return hive.getAllAudiobooks();
+  }
+
+  Future<void> scanStorage() async {
+    state = const AsyncValue.loading();
+    try {
+      // Logic for file_picker and on_audio_query to scan folders
+      // and update Hive database
+      final audiobooks = await ref.read(storageServiceProvider).scanFiles();
+      state = AsyncValue.data(audiobooks);
+    } catch (e, st) {
+      state = AsyncValue.error(e, st);
+    }
+  }
+
+  void toggleFavorite(String id) {
+    // Update local state and Hive
+  }
+}
+```

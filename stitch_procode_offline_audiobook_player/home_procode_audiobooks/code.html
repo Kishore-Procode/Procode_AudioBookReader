@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ProCode Audio - Home</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-fixed": "#2a1700",
+                      "surface-container-high": "#2a2a2a",
+                      "on-primary-fixed-variant": "#5516be",
+                      "on-error": "#690005",
+                      "surface-container-highest": "#353534",
+                      "tertiary-fixed": "#ffdcbb",
+                      "outline": "#958ea0",
+                      "surface-container-low": "#1c1b1b",
+                      "surface-variant": "#353534",
+                      "surface-container-lowest": "#0e0e0e",
+                      "inverse-primary": "#6d3bd7",
+                      "surface-tint": "#d0bcff",
+                      "on-primary-fixed": "#23005c",
+                      "outline-variant": "#494454",
+                      "inverse-on-surface": "#313030",
+                      "on-surface": "#e5e2e1",
+                      "error": "#ffb4ab",
+                      "surface-container": "#201f1f",
+                      "tertiary-fixed-dim": "#ffb869",
+                      "surface-dim": "#131313",
+                      "secondary": "#ffb95f",
+                      "on-tertiary": "#482900",
+                      "inverse-surface": "#e5e2e1",
+                      "secondary-fixed": "#ffddb8",
+                      "on-secondary-fixed-variant": "#653e00",
+                      "primary-fixed": "#e9ddff",
+                      "tertiary": "#ffb869",
+                      "on-background": "#e5e2e1",
+                      "background": "#131313",
+                      "primary": "#d0bcff",
+                      "primary-container": "#a078ff",
+                      "on-tertiary-fixed": "#2c1700",
+                      "on-secondary-container": "#5b3800",
+                      "on-primary-container": "#340080",
+                      "tertiary-container": "#ca801e",
+                      "error-container": "#93000a",
+                      "secondary-fixed-dim": "#ffb95f",
+                      "surface-bright": "#393939",
+                      "on-secondary": "#472a00",
+                      "on-surface-variant": "#cbc3d7",
+                      "on-primary": "#3c0091",
+                      "on-error-container": "#ffdad6",
+                      "secondary-container": "#ee9800",
+                      "on-tertiary-container": "#3f2300",
+                      "on-tertiary-fixed-variant": "#673d00",
+                      "surface": "#131313",
+                      "primary-fixed-dim": "#d0bcff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-md": "16px",
+                      "container-margin": "24px",
+                      "section-gap": "48px",
+                      "stack-sm": "8px",
+                      "gutter": "16px",
+                      "stack-lg": "32px"
+              },
+              "fontFamily": {
+                      "headline-lg": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "title-md": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "body-md": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                      "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "500"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        body {
+            background-color: #121212;
+            color: #e5e2e1;
+        }
+        /* Custom scrollbar for horizontal lists */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .glass-card {
+            background: rgba(30, 30, 30, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-card:hover {
+            box-shadow: 0 8px 24px rgba(208, 188, 255, 0.15);
+            background: rgba(30, 30, 30, 0.6);
+            border-color: rgba(208, 188, 255, 0.2);
+        }
+        .glow-button {
+            transition: all 0.3s ease;
+        }
+        .glow-button:hover {
+            box-shadow: 0 0 20px rgba(208, 188, 255, 0.4);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen pb-[120px] pt-20">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-container-margin h-16 bg-background/80 dark:bg-background/80 backdrop-blur-xl border-b border-white/10">
+<div class="flex items-center gap-3">
+<img alt="ProCode AudioBooks Logo" class="h-8 w-8 rounded-full object-cover" src="data:image/png;base64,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"/>
+<span class="text-title-md font-title-md font-bold tracking-tight text-primary dark:text-primary">ProCode Audio</span>
+</div>
+<div class="flex items-center">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant transition-colors text-primary dark:text-primary-fixed-dim">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</header>
+<main class="px-container-margin flex flex-col gap-section-gap">
+<!-- Greeting -->
+<section class="mt-8">
+<h1 class="text-display-lg font-display-lg mb-2">Good evening, Dev</h1>
+<p class="text-body-lg font-body-lg text-on-surface-variant">Ready to dive back into your world?</p>
+</section>
+<!-- Continue Listening Hero -->
+<section>
+<h2 class="text-title-md font-title-md mb-stack-md">Continue Listening</h2>
+<div class="glass-card rounded-xl p-6 flex flex-col md:flex-row gap-6 relative overflow-hidden group">
+<!-- Decorative Glow -->
+<div class="absolute -top-20 -right-20 w-64 h-64 bg-primary/20 rounded-full blur-[80px] pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+<div class="w-full md:w-1/3 aspect-square rounded-lg overflow-hidden shrink-0 shadow-lg relative">
+<img alt="Book Cover" class="w-full h-full object-cover" data-alt="A dark, moody macro photograph of a sleek, futuristic metallic sphere resting on a textured obsidian surface. The lighting is dramatic, with a single sharp neon violet highlight tracing the curve of the sphere, embodying a high-end, technologically advanced aesthetic suitable for a modern digital sanctuary. The background melts into deep charcoal shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXafXFcK__jocrmyIv5PjLrZzcNhWMlpQ36buL55bR-USMAqBCZEJJlXZzvrit5cdn5UWc9ej1qfk0CP-nUtUp3cVnHH1m-v80B7rZZyqysUcw9vW1cmBkl_4sr9ctaoRqeVM9HI7SWfYnMV69I3FQiBAqukx4q42-eH0akcpJao-i5pA7hqCCcQQnHXqNCJxH8CScxR0HjLP5RXrPYmyNiea8BgUQOS9YWA9bFMs9SVRIlRyhsXFBPa1IBIWNjod54DNKrna_cBfC"/>
+<div class="absolute bottom-2 right-2 bg-background/80 backdrop-blur-md px-2 py-1 rounded text-label-sm font-label-sm text-on-surface">4h 12m left</div>
+</div>
+<div class="flex flex-col justify-center flex-grow z-10">
+<div class="flex items-center gap-2 mb-2">
+<span class="px-3 py-1 rounded-full bg-surface-container-highest text-label-sm font-label-sm text-on-surface-variant border border-outline/20">Sci-Fi</span>
+<span class="px-3 py-1 rounded-full bg-surface-container-highest text-label-sm font-label-sm text-on-surface-variant border border-outline/20">Thriller</span>
+</div>
+<h3 class="text-headline-lg font-headline-lg mb-1">The Quantum Enigma</h3>
+<p class="text-body-md font-body-md text-on-surface-variant mb-6">By Dr. Aris Thorne • Narrated by Elias Vance</p>
+<div class="mb-6">
+<div class="flex justify-between text-label-sm font-label-sm text-on-surface-variant mb-2">
+<span>Chapter 12: The Void</span>
+<span>65%</span>
+</div>
+<div class="w-full h-2 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[65%] rounded-full shadow-[0_0_10px_rgba(208,188,255,0.5)]"></div>
+</div>
+</div>
+<div class="flex gap-4 items-center mt-auto">
+<button class="bg-primary text-on-primary px-8 py-3 rounded-full text-body-md font-body-md font-bold flex items-center gap-2 glow-button hover:scale-105 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+                            Resume
+                        </button>
+<button class="w-12 h-12 flex items-center justify-center rounded-full border border-white/10 hover:bg-surface-variant transition-colors text-on-surface">
+<span class="material-symbols-outlined">bookmark_add</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Recently Played -->
+<section>
+<div class="flex justify-between items-end mb-stack-md">
+<h2 class="text-title-md font-title-md">Recently Played</h2>
+<button class="text-primary text-label-sm font-label-sm hover:underline">View All</button>
+</div>
+<div class="flex gap-gutter overflow-x-auto hide-scrollbar pb-4 -mx-container-margin px-container-margin">
+<!-- Item 1 -->
+<div class="w-36 md:w-48 shrink-0 group cursor-pointer">
+<div class="w-full aspect-square rounded-lg overflow-hidden mb-3 relative">
+<img alt="Cover" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A minimalist abstract composition featuring overlapping translucent glass panels in deep charcoal and muted violet tones. Soft, diffused lighting creates gentle gradients and ethereal reflections, evoking a quiet, sophisticated, and technologically focused atmosphere. The edges of the glass are subtly illuminated, standing out against a dark, pitch-black background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4jRQATKJEt0xieOnybym-9fVP43CyN7j6l3zSzmI_eREWZsoD-WRz1BEOVPaMQI1_7Ztpo0cTRE5LtdL2zz6KTcCCWSOKvpzsUvvcs0I2QRMHcAOfRJwdFRPrS65SwweJsuF2wYhYneXCUSfQF5i7NXS4SyZxkJgi_cw8bwjBgmzOKz2kqHWe5SSuODxGAmpFfEZ57h6IXEaIKmjb0DtzYuyRBlJVksBsv7nvideun6RhR-By4v-X6igvtnEX46PwhBEZCO4Js-_g"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-4xl" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+</div>
+</div>
+<h4 class="text-body-md font-body-md font-semibold truncate group-hover:text-primary transition-colors">Echoes of Silence</h4>
+<p class="text-label-sm font-label-sm text-on-surface-variant truncate">Jane Doe</p>
+</div>
+<!-- Item 2 -->
+<div class="w-36 md:w-48 shrink-0 group cursor-pointer">
+<div class="w-full aspect-square rounded-lg overflow-hidden mb-3 relative">
+<img alt="Cover" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A moody, high-contrast shot of a vintage microphone placed on a sleek, dark wooden table. A single beam of cool, bluish-white light cuts through the darkness, highlighting the metallic grill of the microphone. The background is a deep, out-of-focus void, emphasizing focus, audio quality, and a premium studio aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkLpWIJtgvqseCO7gN76nk_bhhcyzk96cbBl3xSNBfi59SV0O7umMxwPUJsFyhy_6yorrJJ6hSeAQfUMqy2DwUQsU5aWCeJQtlrSiAn-RjEtXO7-EeGtRzxjqBnquoDWJrLwV6nC0VAkNDC3yJWqs7usMIoi4QwByN-yrQlaUpSfBqYJpjIpOk7CPjLMhnBtUKMaYZtAPITyaFnTBringQpx2rIYJlcEBZ-Vs1N4Qtwb8B_kk4wr1zPVG-sKpAeqLQ9I0iMWzMmRby"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-4xl" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+</div>
+</div>
+<h4 class="text-body-md font-body-md font-semibold truncate group-hover:text-primary transition-colors">The Innovator's Dilemma</h4>
+<p class="text-label-sm font-label-sm text-on-surface-variant truncate">Clayton Christensen</p>
+</div>
+<!-- Item 3 -->
+<div class="w-36 md:w-48 shrink-0 group cursor-pointer">
+<div class="w-full aspect-square rounded-lg overflow-hidden mb-3 relative">
+<img alt="Cover" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A close-up view of a complex, glowing circuit board illuminated entirely by vibrant violet and amber LED traces against a matte black foundation. The intricate pathways form abstract geometric patterns, conveying a sense of advanced technology, data flow, and modern digital connectivity within a sleek, premium environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBE2P90dPMbzuTdHNbUbl7XknSt8tQ2yXJeSMndPN9I4IONYTaQLRzBPhxxEvIJhd8XmRuPBj_n3_JzFK7ke9UhI1wg9dPXpXEFY3zQN8rJwNfb2q01N2B05vS50yNVHPqCszPDisVhydI8CKuL9bWGMnovjAYhjmFfxR8xcD4SlZdGA2DEJp4W3NdVDY7T7hmSoPSkUDomNhDqXquy_Njtid5sUQItkViclay99lsb4BQ4098-vz6NnFstYWkreExLfw8YqsgS0HVn"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-4xl" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+</div>
+</div>
+<h4 class="text-body-md font-body-md font-semibold truncate group-hover:text-primary transition-colors">Neural Networks</h4>
+<p class="text-label-sm font-label-sm text-on-surface-variant truncate">Alan Turing</p>
+</div>
+<!-- Item 4 -->
+<div class="w-36 md:w-48 shrink-0 group cursor-pointer">
+<div class="w-full aspect-square rounded-lg overflow-hidden mb-3 relative bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-outline text-4xl">more_horiz</span>
+</div>
+<h4 class="text-body-md font-body-md font-semibold text-center text-on-surface-variant">View History</h4>
+</div>
+</div>
+</section>
+<!-- Favorites (Bento Grid) -->
+<section>
+<h2 class="text-title-md font-title-md mb-stack-md">Your Favorites</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Large Feature Card -->
+<div class="md:col-span-2 glass-card rounded-xl p-6 relative overflow-hidden group cursor-pointer h-64 flex flex-col justify-end">
+<img alt="Background" class="absolute inset-0 w-full h-full object-cover opacity-40 mix-blend-overlay group-hover:opacity-60 transition-opacity duration-500" data-alt="A breathtaking view of Earth from space at night, showing glowing city lights outlining continents against the dark ocean. The image is tinted with deep purples and blues, creating a moody, expansive, and high-fidelity atmosphere. The scene evokes a sense of global connection, vast knowledge, and a premium digital perspective." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCylIyG8ZEZ8XNC5uWAiTf9II_ejd1AnHUQv8gz6TyAuiAVFQsxL2MsF_IomOYCkehkBMKoK4cRUugPqjMum42M6XXBV2gEs2p5ayK5QcCXBNedXVIh-VCWy7GtX0WqhlZiEqVEY1R3KNWPZsmWkNgHOOXfJLQG99XS4SlC0JIa_6i4gjqxgqkAmacq6EUBggVGm4yEAAi7r7wRfs4tOEysvURhAeyKjuV5H8p_ASvCNnSDA6apv3VQEMW5Z7EOC8CJTycoyPhdy5Le"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#121212] via-[#121212]/80 to-transparent"></div>
+<div class="relative z-10 flex justify-between items-end">
+<div>
+<span class="px-2 py-1 rounded bg-secondary/20 text-secondary text-label-sm font-label-sm mb-2 inline-block">Staff Pick</span>
+<h3 class="text-headline-lg font-headline-lg mb-1">Cosmos</h3>
+<p class="text-body-md font-body-md text-on-surface-variant">Carl Sagan</p>
+</div>
+<button class="w-12 h-12 flex items-center justify-center rounded-full bg-primary text-on-primary hover:scale-110 transition-transform shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+</div>
+<!-- Small Card 1 -->
+<div class="glass-card rounded-xl p-4 flex flex-col gap-3 group cursor-pointer">
+<div class="flex items-start gap-4">
+<div class="w-16 h-16 rounded overflow-hidden shrink-0">
+<img alt="Cover" class="w-full h-full object-cover" data-alt="A macro shot of old, textured, leather-bound books stacked neatly in a dimly lit library. The focus is on the spine of the middle book, revealing faded gold lettering. The lighting is warm yet subdued, casting long, deep shadows that convey a sense of classic literature mixed with a modern, dark-mode digital library interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlrcMBIsR9Bk2JXtDr84gmon5ZW8N0f5uTh0E2LkKlede4j0Q0TFUBP-MUPBDFMqksJwaC-_on8C1rra-2LXx7wEC8Kb0d22SDyRun_zaJ8zghyj-lBapJloiWyx84S5D10uX_nGV08wspp5ysWgiPIlonnhMmTaJ4F1fWEZQjBpIwqGpY0eKTGjZOOCxHIKxF1h_dtuywUV8wcXjzCAT9LgZxCjx17RQQFa-d8Xvtagc9IkuIcDOhY6SBSrgejtKSp4QaYNaV573g"/>
+</div>
+<div>
+<h4 class="text-body-md font-body-md font-semibold line-clamp-2 group-hover:text-primary transition-colors">The Art of War</h4>
+<p class="text-label-sm font-label-sm text-on-surface-variant mt-1">Sun Tzu</p>
+</div>
+</div>
+</div>
+<!-- Small Card 2 -->
+<div class="glass-card rounded-xl p-4 flex flex-col gap-3 group cursor-pointer">
+<div class="flex items-start gap-4">
+<div class="w-16 h-16 rounded overflow-hidden shrink-0">
+<img alt="Cover" class="w-full h-full object-cover" data-alt="A fluid, dynamic 3D rendering of swirling liquid gradients in deep violet, magenta, and black. The metallic texture catches simulated light, creating a slick, modern, and abstract visual that feels luxurious and technologically sophisticated, perfectly matching a dark, minimalist UI aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAt6xxSj-WGUVgIL0rUKud5zx6admrndUmUsYzdvS1aUcFWSXWoDOOJoPW-z7sSPNHt7byZirOC9OMbJjme7PMKJkLAFPsPdwS9V2I0pvCJqEjtuY6kfRliqFxltNsy0IYn6O0558YmynoK3BKimID_paIZHXIBGPg-Xg7-41WjyPX3Jtc2FklwGJtbED6fOPfM1VT5JWhtAGYO2BFijflOXZs37JWrgiu33MNTxWvcfxc__bT684g1r5jrMYEUFK8wv3nRo57BCPQ7"/>
+</div>
+<div>
+<h4 class="text-body-md font-body-md font-semibold line-clamp-2 group-hover:text-primary transition-colors">Design of Everyday Things</h4>
+<p class="text-label-sm font-label-sm text-on-surface-variant mt-1">Don Norman</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 bg-surface-container/60 dark:bg-surface-container/60 backdrop-blur-2xl border-t border-white/5 shadow-2xl">
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary font-bold scale-110 transition-transform duration-300" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="text-label-sm font-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:text-primary-container transition-colors" href="#">
+<span class="material-symbols-outlined mb-1">library_books</span>
+<span class="text-label-sm font-label-sm">Library</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:text-primary-container transition-colors" href="#">
+<span class="material-symbols-outlined mb-1">search</span>
+<span class="text-label-sm font-label-sm">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:text-primary-container transition-colors" href="#">
+<span class="material-symbols-outlined mb-1">settings</span>
+<span class="text-label-sm font-label-sm">Settings</span>
+</a>
+</nav>
+<!-- Desktop Side Nav Overlay (Hidden on Mobile, placeholder for standard layout adherence) -->
+<aside class="hidden md:flex fixed top-16 left-0 bottom-0 w-64 bg-background border-r border-white/5 p-6 flex-col gap-8 z-40">
+<div class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-widest">Menu</div>
+<nav class="flex flex-col gap-4">
+<a class="flex items-center gap-4 text-primary font-bold" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+                Home
+            </a>
+<a class="flex items-center gap-4 text-outline hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined">library_books</span>
+                Library
+            </a>
+<a class="flex items-center gap-4 text-outline hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined">search</span>
+                Explore
+            </a>
+<a class="flex items-center gap-4 text-outline hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined">favorite</span>
+                Favorites
+            </a>
+</nav>
+<div class="mt-auto">
+<a class="flex items-center gap-4 text-outline hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+</div>
+</aside>
+<!-- Adjust main content padding for desktop side nav -->
+<style>
+        @media (min-width: 768px) {
+            main {
+                padding-left: calc(16rem + 24px); /* 64 w + margin */
+                padding-bottom: 24px;
+            }
+        }
+    </style>
+</body></html>

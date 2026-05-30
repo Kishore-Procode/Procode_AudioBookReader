@@ -1,0 +1,57 @@
+name: procode_offline_audiobook_player
+description: A premium, offline-first production-ready Flutter audiobook application with background audio service, permissions, and Hive persistence.
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  # State Management
+  flutter_riverpod: ^2.4.9
+  
+  # Navigation & Routing
+  go_router: ^13.2.0
+  
+  # Cinematic Visuals & Animations
+  flutter_animate: ^4.5.0
+  
+  # Styling & Typography
+  google_fonts: ^6.1.0
+  
+  # Real Audio Playback & Background Engine
+  just_audio: ^0.9.36
+  audio_service: ^0.18.12
+  just_audio_background: ^0.0.1-beta.17
+  audio_session: ^0.1.16
+  
+  # Persistent Local Database
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  
+  # Storage Scanning & Permissions
+  permission_handler: ^11.1.0
+  file_picker: ^8.0.0
+  path_provider: ^2.1.2
+  device_info_plus: ^10.1.0
+  
+  # Image Cache Utility
+  cached_network_image: ^3.3.1
+  
+  # Formatters & Helpers
+  intl: ^0.19.0
+  uuid: ^4.3.3
+  collection: ^1.18.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+    - assets/icons/

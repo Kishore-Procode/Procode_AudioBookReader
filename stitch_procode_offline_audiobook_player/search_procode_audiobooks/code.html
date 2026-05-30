@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ProCode AudioBooks - Search</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed": "#2a1700",
+                    "surface-container-high": "#2a2a2a",
+                    "on-primary-fixed-variant": "#5516be",
+                    "on-error": "#690005",
+                    "surface-container-highest": "#353534",
+                    "tertiary-fixed": "#ffdcbb",
+                    "outline": "#958ea0",
+                    "surface-container-low": "#1c1b1b",
+                    "surface-variant": "#353534",
+                    "surface-container-lowest": "#0e0e0e",
+                    "inverse-primary": "#6d3bd7",
+                    "surface-tint": "#d0bcff",
+                    "on-primary-fixed": "#23005c",
+                    "outline-variant": "#494454",
+                    "inverse-on-surface": "#313030",
+                    "on-surface": "#e5e2e1",
+                    "error": "#ffb4ab",
+                    "surface-container": "#201f1f",
+                    "tertiary-fixed-dim": "#ffb869",
+                    "surface-dim": "#131313",
+                    "secondary": "#ffb95f",
+                    "on-tertiary": "#482900",
+                    "inverse-surface": "#e5e2e1",
+                    "secondary-fixed": "#ffddb8",
+                    "on-secondary-fixed-variant": "#653e00",
+                    "primary-fixed": "#e9ddff",
+                    "tertiary": "#ffb869",
+                    "on-background": "#e5e2e1",
+                    "background": "#131313",
+                    "primary": "#d0bcff",
+                    "primary-container": "#a078ff",
+                    "on-tertiary-fixed": "#2c1700",
+                    "on-secondary-container": "#5b3800",
+                    "on-primary-container": "#340080",
+                    "tertiary-container": "#ca801e",
+                    "error-container": "#93000a",
+                    "secondary-fixed-dim": "#ffb95f",
+                    "surface-bright": "#393939",
+                    "on-secondary": "#472a00",
+                    "on-surface-variant": "#cbc3d7",
+                    "on-primary": "#3c0091",
+                    "on-error-container": "#ffdad6",
+                    "secondary-container": "#ee9800",
+                    "on-tertiary-container": "#3f2300",
+                    "on-tertiary-fixed-variant": "#673d00",
+                    "surface": "#131313",
+                    "primary-fixed-dim": "#d0bcff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-md": "16px",
+                    "container-margin": "24px",
+                    "section-gap": "48px",
+                    "stack-sm": "8px",
+                    "gutter": "16px",
+                    "stack-lg": "32px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "title-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: theme('colors.surface-container-high');
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        /* Hide scrollbar for horizontal scrolling but keep functionality */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="antialiased min-h-screen pb-[80px]">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-container-margin h-16 bg-background/80 dark:bg-background/80 backdrop-blur-xl border-b border-white/10">
+<div class="flex items-center gap-4">
+<div class="w-8 h-8 rounded-full bg-surface-variant overflow-hidden">
+<img alt="User Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuKyWWvHtam7WHB4eN0ktN7d5F20M1ghPOw7BR27sKj_kbJ23PdWBJxsySqTJZDlQu4abGzJAjrRJRqFWrLEWsw3kxZhZ2TfHycmwlTXa4-JD6nft7EeXfVg4raevodIyboZlwaGXZv5AzlMIuSeim4JTkWtpnqXUn5SfIqqGLM90kWAeJ0bZar1SQlPzGfYpNAYAKjx89YSpLscoHObUVNwg4api3jVBG9ECK2dQrZ8aPCU2jPcJxKl7tf6BySQ0LhwAvkg45W3tt"/>
+</div>
+<h1 class="text-title-md font-title-md font-bold tracking-tight text-primary dark:text-primary">ProCode Audio</h1>
+</div>
+<button class="text-primary dark:text-primary-fixed-dim hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-20 px-container-margin md:px-0 md:max-w-4xl mx-auto space-y-section-gap">
+<!-- Search Input Section -->
+<section class="mt-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline-variant">search</span>
+<input class="w-full bg-surface-container/60 dark:bg-surface-container/60 backdrop-blur-2xl border border-white/5 rounded-full py-4 pl-12 pr-4 text-body-md font-body-md text-on-surface focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/50 transition-all placeholder:text-outline-variant shadow-inner" placeholder="Authors, titles, or genres..." type="text"/>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 text-outline-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">mic</span>
+</button>
+</div>
+</section>
+<!-- Recent Searches (Horizontal List) -->
+<section>
+<h2 class="text-title-md font-title-md text-on-surface mb-stack-md">Recent Searches</h2>
+<div class="flex overflow-x-auto gap-stack-sm pb-2 no-scrollbar">
+<button class="whitespace-nowrap px-4 py-2 rounded-full border border-white/10 text-body-md font-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
+                    Neuromancer
+                </button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full border border-white/10 text-body-md font-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
+                    Dune Series
+                </button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full border border-white/10 text-body-md font-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
+                    Tech Biographies
+                </button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full border border-white/10 text-body-md font-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
+                    Marcus Aurelius
+                </button>
+</div>
+</section>
+<!-- Browse Categories (Bento Grid) -->
+<section>
+<h2 class="text-title-md font-title-md text-on-surface mb-stack-md">Browse Genres</h2>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="glass-card rounded-xl p-4 aspect-square flex flex-col justify-end relative overflow-hidden group cursor-pointer hover:border-primary/30 transition-all">
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-10"></div>
+<img class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A deep space scene featuring a glowing nebula with vibrant purple and cyan colors. The lighting is dramatic and cosmic, creating a futuristic, high-tech mood consistent with a sci-fi theme. The overall aesthetic is dark and premium, fitting a modern audiobook UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAcoLAlHyj4C_zb7XW4vQUTYNXmEWQRo8CtYI6tBX3A3FXejz-oZFvjGpLHx9s14CtepWa4NfoLr-Myr7Beouz3uUUWA_IFagoU2s2jr9wgWJ-1TFvBZ5K_-dAGzWMrjP1ivSwHIPi1n1BjXoXwl_3IhqfGQYv4p7RhtGi1PsfPEAg__Ksa20qyTFKSccVXFTuYrKelQURh5U-bmVqflDi_HEqYLHe3-yaiVrZp40Nz3Li81bCPpVwxGOmfxNNi7WEG2XmqC7zLxeE"/>
+<span class="text-body-lg font-body-lg text-white z-20 font-semibold drop-shadow-md">Sci-Fi</span>
+</div>
+<div class="glass-card rounded-xl p-4 aspect-square flex flex-col justify-end relative overflow-hidden group cursor-pointer hover:border-primary/30 transition-all">
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-10"></div>
+<img class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A dark, moody forest scene with ancient, gnarled trees and a soft, ethereal mist rolling through the ground. The lighting is low and mysterious, with hints of silver moonlight filtering through the canopy. The style is deeply atmospheric, suitable for a dark fantasy audiobook genre." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGX6PK5fdWTLkl8AcM90eizwAtj2DpoIUBBwjYl1SU_ounVZ9jN8ugVS3wuFf5Reh_oYqCeBLVDqFc_HWj-CHwpvk_JjqibpnTA2oPAc_ro-ERqUdYw3qJqNjG78_4e2YvKa_eUrhP8Scg9o6SNjkwpJ1D1-UjddMM9SjbDZcnbMoRDdvOrvrZzoExsdBMHs1mYfWJEpTwvVu1Xna5zE4-ygNixxMQnaUni9-3RNLqoTz385HBkxuvik30wINOkQTn7gxOkiqD6Qwd"/>
+<span class="text-body-lg font-body-lg text-white z-20 font-semibold drop-shadow-md">Fantasy</span>
+</div>
+<div class="glass-card rounded-xl p-4 aspect-square flex flex-col justify-end relative overflow-hidden group cursor-pointer hover:border-primary/30 transition-all">
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-10"></div>
+<img class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A close-up view of glowing computer code on a dark screen, illuminated by neon blue and purple lights. The environment is a sleek, modern server room or hacker space. The aesthetic is highly technical, stark, and polished, reflecting a non-fiction or technology focus." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDf-4zsC15Hs9eVZa5oKKjPx94DQIQSvFIbmY9if6mxQNM3Ub4wW7BiiXAlPBL0Et3i7mKsfjuiA2WKKMP-KWXf21XvSKruc9n3s3-YI7MkCH26gJopDObGHZB7Y59SypPh5BpLSbvkdH_VmHtbUvJGP45bue4nXKyIBoZ-Ai44jwyeGjrpcr0erZixonzWlTszlCG5hNZNrwkoStk3ikb3AIOaEdUKk3PJt7oS3H0VIrhWNRFy3rxCRKH5Dyv_T9QtysEBcKnzFlQF"/>
+<span class="text-body-lg font-body-lg text-white z-20 font-semibold drop-shadow-md">Technology</span>
+</div>
+<div class="glass-card rounded-xl p-4 aspect-square flex flex-col justify-end relative overflow-hidden group cursor-pointer hover:border-primary/30 transition-all">
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-10"></div>
+<img class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="An abstract representation of human thought or history, featuring soft, overlapping geometric shapes in dark slate and warm ember colors. The lighting is soft and contemplative, creating a quiet, intellectual mood. The image feels abstract and premium, suitable for history or biography genres." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCa5X_nXv_X5mayksPrhWPXgAH1bktFCQW_DcDq1E18aViLhMzmK-rEtvk-F9mZGTxe1jAd4cOSzpXhrBD2bLlBrCjmzHtMEtu73fI93Qgws4Pj8gDJG7k2hAFl9IKzB_BNFvct_LMUDIkp4gd8CVej5tfxKqhBOUDdFFI4EeFalqYN6_0hoDFXmWczw28MUiyHnqa8LJI-uviUMuP5tuktR_KWkQiZmmsbg0ndjBlA_bXTYaA606heMbz8LDWT__UJQeDQz6FbsOHx"/>
+<span class="text-body-lg font-body-lg text-white z-20 font-semibold drop-shadow-md">Biography</span>
+</div>
+</div>
+</section>
+<!-- Search Results (List) -->
+<section class="pb-8">
+<h2 class="text-title-md font-title-md text-on-surface mb-stack-md">Trending Now</h2>
+<div class="space-y-4">
+<!-- Result Item -->
+<div class="flex gap-4 p-3 rounded-lg hover:bg-surface-container/50 transition-colors group cursor-pointer">
+<div class="w-16 h-16 md:w-20 md:h-20 flex-shrink-0 rounded-md overflow-hidden bg-surface-variant relative">
+<img class="w-full h-full object-cover" data-alt="A minimalist, highly stylized digital rendering of a glowing, abstract neural network structure floating in a void of deep charcoal gray. The lines are crisp, glowing with the primary violet color of the ProCode brand. The mood is silent, intense, and highly advanced." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAm5OpZFH30D33gfOJDeJkZrUAPIk_OijRnhju-xvPjHmzBY2H7I3MrcvKVIM1Pb2DR8dObCZVwrmISkL37CbLD2pNpc0fyIGY_wTifdLfKXHtta34oVp-2JX_sGlyU7G318zuII4sGrDfFEukWZFbzex8_fKV3zOeYp2vhWC6dYJmaft4OjXxMy3kQK-MgnVG8cbGftmvbWVVrgAmjIFfb5OZ2BNE5RyFqbnkdQyFyVtmRqzt3PohS75E5CglsPaDxmOujJg5nZein"/>
+</div>
+<div class="flex-1 flex flex-col justify-center">
+<h3 class="text-body-lg font-body-lg text-on-surface font-semibold line-clamp-1 group-hover:text-primary transition-colors">The Singularity Trap</h3>
+<p class="text-body-md font-body-md text-on-surface-variant line-clamp-1">Dennis E. Taylor</p>
+<div class="flex items-center gap-2 mt-1">
+<span class="text-label-sm font-label-sm text-outline px-2 py-0.5 rounded-full border border-white/10">Sci-Fi</span>
+<span class="text-label-sm font-label-sm text-outline flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">star</span> 4.8</span>
+</div>
+</div>
+<div class="flex items-center">
+<button class="w-10 h-10 rounded-full flex items-center justify-center border border-white/10 hover:border-primary text-on-surface hover:text-primary transition-all">
+<span class="material-symbols-outlined">play_arrow</span>
+</button>
+</div>
+</div>
+<!-- Result Item -->
+<div class="flex gap-4 p-3 rounded-lg hover:bg-surface-container/50 transition-colors group cursor-pointer">
+<div class="w-16 h-16 md:w-20 md:h-20 flex-shrink-0 rounded-md overflow-hidden bg-surface-variant relative">
+<img class="w-full h-full object-cover" data-alt="A close up of retro 1980s style computer hardware or synthesizer dials, lit with harsh neon pinks and cyan against a pitch black background. The textures are gritty but polished, evoking a cyberpunk or retro-futurism aesthetic. The visual is intense and highly saturated." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCf08NsTef25yKg3l5QBNgs3XOCNnpnF39M07aGaSwQlhfLcX6tjTlMGu_cnA40vocJWMlh6osYhC5Gvk49qXGtp8mIn0OGU5zs5ymoABk6_jcjvcNKzmdAT4tYGK3qZE2NuInCTnQaPwIxguObPoTzVWRUldyPHcBvmpe4XeN9paF7WHDwl3cyOEBdncUnXuBJXMnQ0rFzTlr7-Dd54l0-vZkan6dsgCLmlw8iOEJC7UbiV8KKqd7KOF1j3VAw-7ND7MESHYhxxBW_"/>
+</div>
+<div class="flex-1 flex flex-col justify-center">
+<h3 class="text-body-lg font-body-lg text-on-surface font-semibold line-clamp-1 group-hover:text-primary transition-colors">Snow Crash</h3>
+<p class="text-body-md font-body-md text-on-surface-variant line-clamp-1">Neal Stephenson</p>
+<div class="flex items-center gap-2 mt-1">
+<span class="text-label-sm font-label-sm text-outline px-2 py-0.5 rounded-full border border-white/10">Cyberpunk</span>
+<span class="text-label-sm font-label-sm text-outline flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">star</span> 4.7</span>
+</div>
+</div>
+<div class="flex items-center">
+<button class="w-10 h-10 rounded-full flex items-center justify-center border border-white/10 hover:border-primary text-on-surface hover:text-primary transition-all">
+<span class="material-symbols-outlined">play_arrow</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 bg-surface-container/60 dark:bg-surface-container/60 backdrop-blur-2xl border-t border-white/5 shadow-2xl md:hidden">
+<a class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:text-primary-container transition-colors w-16" href="#">
+<span class="material-symbols-outlined mb-1">home</span>
+<span class="text-label-sm font-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:text-primary-container transition-colors w-16" href="#">
+<span class="material-symbols-outlined mb-1">library_books</span>
+<span class="text-label-sm font-label-sm">Library</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary font-bold hover:text-primary-container transition-colors w-16 scale-110 transition-transform duration-300" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">search</span>
+<span class="text-label-sm font-label-sm">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:text-primary-container transition-colors w-16" href="#">
+<span class="material-symbols-outlined mb-1">settings</span>
+<span class="text-label-sm font-label-sm">Settings</span>
+</a>
+</nav>
+</body></html>

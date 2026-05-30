@@ -1,0 +1,79 @@
+```dart
+// lib/database/models/audiobook.dart
+import 'package:hive/hive.dart';
+
+part 'audiobook.g.dart';
+
+@HiveType(typeId: 0)
+class Audiobook extends HiveObject {
+  @HiveField(0)
+  final String id;
+
+  @HiveField(1)
+  final String title;
+
+  @HiveField(2)
+  final String author;
+
+  @HiveField(3)
+  final String path;
+
+  @HiveField(4)
+  final String? coverArt;
+
+  @HiveField(5)
+  final int durationSeconds;
+
+  @HiveField(6)
+  int lastPositionSeconds;
+
+  @HiveField(7)
+  DateTime lastPlayed;
+
+  @HiveField(8)
+  final DateTime addedDate;
+
+  @HiveField(9)
+  bool isFavorite;
+
+  Audiobook({
+    required this.id,
+    required this.title,
+    required this.author,
+    required this.path,
+    this.coverArt,
+    required this.durationSeconds,
+    this.lastPositionSeconds = 0,
+    required this.lastPlayed,
+    required this.addedDate,
+    this.isFavorite = false,
+  });
+}
+
+// lib/database/models/bookmark.dart
+@HiveType(typeId: 1)
+class Bookmark extends HiveObject {
+  @HiveField(0)
+  final String id;
+
+  @HiveField(1)
+  final String audiobookId;
+
+  @HiveField(2)
+  final int timestampSeconds;
+
+  @HiveField(3)
+  final String? note;
+
+  @HiveField(4)
+  final DateTime createdAt;
+
+  Bookmark({
+    required this.id,
+    required this.audiobookId,
+    required this.timestampSeconds,
+    this.note,
+    required this.createdAt,
+  });
+}
+```

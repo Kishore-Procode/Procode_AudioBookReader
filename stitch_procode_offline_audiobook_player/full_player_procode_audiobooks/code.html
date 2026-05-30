@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ProCode AudioBooks - Full Player</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#2a1700",
+                        "surface-container-high": "#2a2a2a",
+                        "on-primary-fixed-variant": "#5516be",
+                        "on-error": "#690005",
+                        "surface-container-highest": "#353534",
+                        "tertiary-fixed": "#ffdcbb",
+                        "outline": "#958ea0",
+                        "surface-container-low": "#1c1b1b",
+                        "surface-variant": "#353534",
+                        "surface-container-lowest": "#0e0e0e",
+                        "inverse-primary": "#6d3bd7",
+                        "surface-tint": "#d0bcff",
+                        "on-primary-fixed": "#23005c",
+                        "outline-variant": "#494454",
+                        "inverse-on-surface": "#313030",
+                        "on-surface": "#e5e2e1",
+                        "error": "#ffb4ab",
+                        "surface-container": "#201f1f",
+                        "tertiary-fixed-dim": "#ffb869",
+                        "surface-dim": "#131313",
+                        "secondary": "#ffb95f",
+                        "on-tertiary": "#482900",
+                        "inverse-surface": "#e5e2e1",
+                        "secondary-fixed": "#ffddb8",
+                        "on-secondary-fixed-variant": "#653e00",
+                        "primary-fixed": "#e9ddff",
+                        "tertiary": "#ffb869",
+                        "on-background": "#e5e2e1",
+                        "background": "#131313",
+                        "primary": "#d0bcff",
+                        "primary-container": "#a078ff",
+                        "on-tertiary-fixed": "#2c1700",
+                        "on-secondary-container": "#5b3800",
+                        "on-primary-container": "#340080",
+                        "tertiary-container": "#ca801e",
+                        "error-container": "#93000a",
+                        "secondary-fixed-dim": "#ffb95f",
+                        "surface-bright": "#393939",
+                        "on-secondary": "#472a00",
+                        "on-surface-variant": "#cbc3d7",
+                        "on-primary": "#3c0091",
+                        "on-error-container": "#ffdad6",
+                        "secondary-container": "#ee9800",
+                        "on-tertiary-container": "#3f2300",
+                        "on-tertiary-fixed-variant": "#673d00",
+                        "surface": "#131313",
+                        "primary-fixed-dim": "#d0bcff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "16px",
+                        "container-margin": "24px",
+                        "section-gap": "48px",
+                        "stack-sm": "8px",
+                        "gutter": "16px",
+                        "stack-lg": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "title-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "title-md": ["20px", { "lineHeight": "28px", "fontWeight": "500" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden; /* Prevent scrolling on full player */
+        }
+        
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glow-active {
+            box-shadow: 0 0 24px rgba(208, 188, 255, 0.2);
+        }
+
+        /* Material Symbols Fill State */
+        .material-symbols-outlined[data-weight="fill"] {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Subtle background glow effect for cover */
+        .cover-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 110%;
+            height: 110%;
+            background: radial-gradient(circle, rgba(208, 188, 255, 0.15) 0%, rgba(19, 19, 19, 0) 70%);
+            z-index: -1;
+            filter: blur(40px);
+            border-radius: 50%;
+        }
+        
+        /* Progress Bar Styling */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 16px;
+            width: 16px;
+            border-radius: 50%;
+            background: theme('colors.primary');
+            cursor: pointer;
+            margin-top: -6px;
+            box-shadow: 0 0 10px theme('colors.primary');
+        }
+
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: theme('colors.surface-variant');
+            border-radius: 2px;
+        }
+        
+        /* Drawer Handle */
+        .drawer-handle {
+            width: 40px;
+            height: 4px;
+            background-color: theme('colors.outline');
+            border-radius: 2px;
+            margin: 0 auto;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background relative flex flex-col h-screen">
+<!-- Top App Bar (Collapsible/Minimal for Full Player) -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-container-margin h-16 bg-background/80 dark:bg-background/80 backdrop-blur-xl border-b border-white/10">
+<button class="text-on-surface hover:text-primary transition-colors flex items-center justify-center p-2 rounded-full hover:bg-white/5">
+<span class="material-symbols-outlined">expand_more</span>
+</button>
+<div class="text-title-md font-title-md font-bold tracking-tight text-primary dark:text-primary">
+            ProCode Audio
+        </div>
+<button class="text-on-surface hover:text-primary transition-colors flex items-center justify-center p-2 rounded-full hover:bg-white/5">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</header>
+<!-- Main Player Content -->
+<main class="flex-1 flex flex-col justify-center items-center px-container-margin pt-20 pb-24 relative z-10 w-full max-w-md mx-auto h-full">
+<!-- Cover Art Area -->
+<div class="relative w-full aspect-square mb-stack-lg max-w-[320px] mx-auto">
+<div class="cover-glow"></div>
+<img alt="A striking minimalist digital art piece featuring deep obsidian tones and subtle electric violet glowing accents. The cover art displays a sleek, abstract geometric pattern representing soundwaves or a digital mind, perfectly suited for a high-end sci-fi audiobook. The lighting is low-key, moody, and sophisticated." class="w-full h-full object-cover rounded-xl shadow-2xl border border-white/10 z-10 relative" data-alt="A striking minimalist digital art piece featuring deep obsidian tones and subtle electric violet glowing accents. The cover art displays a sleek, abstract geometric pattern representing soundwaves or a digital mind, perfectly suited for a high-end sci-fi audiobook. The lighting is low-key, moody, and sophisticated." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAskFVNj5y_zVtuJYj3SwIYPw3l6kSPhUI1QSWxYwHFVMRBCrZYZ46LDa6Sj_NPBBBZ4Lb0gzW7XUdXbPNFb1qFblF9HV1t7v78YDW8FT-KTmeFKGvAVpi27f-QEyI8eMQXmte_3EKk5rDNdmUAY2-bzTi-VnflAghjzfy3Ybaz8dJXQj69HETP2DBsdcfMdBExkYhGaxAhows1IUuOMJkQwhOujiC3e_HmkAI_tUzuR4J_SnbEJ8V5yOfW--Q3QaDkYsYZBaLewC6S"/>
+</div>
+<!-- Title & Author -->
+<div class="w-full text-center mb-section-gap flex flex-col items-center">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-2 line-clamp-1 w-full overflow-hidden text-ellipsis px-4">
+                The Obsidian Enigma
+            </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant flex items-center justify-center gap-2">
+                Aria Vance
+                <span class="material-symbols-outlined text-sm opacity-50">verified</span>
+</p>
+</div>
+<!-- Controls Section (Glass Panel) -->
+<div class="w-full glass-panel rounded-xl p-container-margin flex flex-col gap-stack-lg mb-8">
+<!-- Seekbar -->
+<div class="w-full flex flex-col gap-2">
+<input class="w-full" id="playback-slider" max="100" min="0" type="range" value="35"/>
+<div class="flex justify-between w-full font-label-sm text-label-sm text-on-surface-variant">
+<span>4:12:05</span>
+<span>-8:45:10</span>
+</div>
+</div>
+<!-- Primary Playback Controls -->
+<div class="flex justify-between items-center w-full px-4">
+<button class="text-on-surface hover:text-primary transition-colors flex flex-col items-center group">
+<span class="material-symbols-outlined text-3xl group-hover:scale-110 transition-transform">replay_5</span>
+</button>
+<button class="text-on-surface hover:text-primary transition-colors group">
+<span class="material-symbols-outlined text-4xl group-hover:scale-110 transition-transform" data-weight="fill">skip_previous</span>
+</button>
+<button class="bg-primary text-on-primary rounded-full p-4 hover:opacity-90 hover:scale-105 transition-all glow-active flex items-center justify-center shadow-lg">
+<span class="material-symbols-outlined text-5xl" data-weight="fill">play_arrow</span>
+</button>
+<button class="text-on-surface hover:text-primary transition-colors group">
+<span class="material-symbols-outlined text-4xl group-hover:scale-110 transition-transform" data-weight="fill">skip_next</span>
+</button>
+<button class="text-on-surface hover:text-primary transition-colors flex flex-col items-center group">
+<span class="material-symbols-outlined text-3xl group-hover:scale-110 transition-transform">forward_30</span>
+</button>
+</div>
+<!-- Secondary Controls (Speed, Sleep, Bookmark) -->
+<div class="flex justify-between items-center w-full px-8 pt-4 border-t border-white/5">
+<button class="text-on-surface-variant hover:text-primary transition-colors flex flex-col items-center gap-1 group">
+<span class="material-symbols-outlined text-xl">speed</span>
+<span class="font-label-sm text-label-sm">1.25x</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors flex flex-col items-center gap-1 group">
+<span class="material-symbols-outlined text-xl">bedtime</span>
+<span class="font-label-sm text-label-sm">30m</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors flex flex-col items-center gap-1 group">
+<span class="material-symbols-outlined text-xl">bookmark_add</span>
+<span class="font-label-sm text-label-sm">Save</span>
+</button>
+</div>
+</div>
+</main>
+<!-- Bottom Drawer Handle (Chapters/Bookmarks) -->
+<div class="fixed bottom-0 w-full z-40 bg-surface-container-low/90 backdrop-blur-md rounded-t-3xl border-t border-white/10 pt-4 pb-8 px-6 flex flex-col items-center cursor-pointer hover:bg-surface-container transition-colors shadow-[0_-8px_24px_rgba(0,0,0,0.5)]">
+<div class="drawer-handle mb-4"></div>
+<div class="flex items-center justify-between w-full max-w-md">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-1">Up Next</span>
+<span class="font-body-md text-body-md text-on-surface">Chapter 14: The Nexus Core</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">format_list_bulleted</span>
+</div>
+</div>
+<!-- Navigation suppressed as this is a focused playback destination -->
+<script>
+        // Simple script to update range slider background fill for WebKit
+        const slider = document.getElementById('playback-slider');
+        slider.addEventListener('input', function() {
+            const value = (this.value - this.min) / (this.max - this.min) * 100;
+            this.style.background = `linear-gradient(to right, #d0bcff 0%, #d0bcff ${value}%, #353534 ${value}%, #353534 100%)`;
+        });
+        
+        // Initialize gradient
+        const initValue = (slider.value - slider.min) / (slider.max - slider.min) * 100;
+        slider.style.background = `linear-gradient(to right, #d0bcff 0%, #d0bcff ${initValue}%, #353534 ${initValue}%, #353534 100%)`;
+    </script>
+</body></html>
